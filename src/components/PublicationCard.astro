@@ -10,11 +10,18 @@ interface Props {
 const { title, authors, venue, year, url } = Astro.props;
 ---
 
-<article class="publication-card">
+<article
+  class="publication-card"
+  role="link"
+  tabindex="0"
+  data-href={url}
+  onClick="if (this.dataset.href) window.location.href=this.dataset.href"
+  onKeyDown="if (event.key === 'Enter' && this.dataset.href) window.location.href=this.dataset.href"
+>
   <div class="publication-card__head">
     <h4 class="publication-card__title">
       {url
-        ? <a href={url} target="_blank" rel="noopener">{title} <span aria-hidden="true">↗</span></a>
+        ? <a href={url} target="_blank" rel="noopener" onClick="event.stopPropagation()">{title} <span aria-hidden="true">↗</span></a>
         : title
       }
     </h4>
@@ -32,10 +39,17 @@ const { title, authors, venue, year, url } = Astro.props;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  cursor: pointer;
 }
 .publication-card:hover {
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+.publication-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 .publication-card__title {
   font-size: 1rem;

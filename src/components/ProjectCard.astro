@@ -20,11 +20,18 @@ const toolLabelMap = {
 const hasLinks = cordis || dashboard;
 ---
 
-<article class="project-card">
+<article
+  class="project-card"
+  role="link"
+  tabindex="0"
+  data-href={url}
+  onClick="if (this.dataset.href) window.location.href=this.dataset.href"
+  onKeyDown="if (event.key === 'Enter' && this.dataset.href) window.location.href=this.dataset.href"
+>
   <div class="project-card__head">
     <h4 class="project-card__name">
       {url
-        ? <a href={url} target="_blank" rel="noopener">{name} <span aria-hidden="true">↗</span></a>
+        ? <a href={url} target="_blank" rel="noopener" onClick="event.stopPropagation()">{name} <span aria-hidden="true">↗</span></a>
         : name
       }
     </h4>
@@ -59,9 +66,18 @@ const hasLinks = cordis || dashboard;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  cursor: pointer;
 }
-.project-card:hover { box-shadow: var(--shadow-sm); }
+.project-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+.project-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
 
 .project-card__head {
   display: flex;
