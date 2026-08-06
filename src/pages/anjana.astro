@@ -118,23 +118,33 @@ data_anon = t_closeness(
         </div>
       </div>
 
-      <div class="tool-embed-grid">
+      <div style="display:grid; gap:1.5rem;">
         <div class="tool-iframe-card">
           <h2>Access the interactive application</h2>
           <p>
-            The anjana dashboard is hosted at <strong>anjana.cloud.eosc-siesta.eu</strong> and requires login to access.
-            Open it in a new tab to sign in and explore the four-step workflow.
+            The anjana dashboard is hosted at <a href="https://anjana.cloud.eosc-siesta.eu" target="_blank" rel="noopener"><strong>anjana.cloud.eosc-siesta.eu</strong></a>.
+            For testing purposes, the interface can be used when the input files are smaller than 10 MB.
+            For real-world use with data larger than 10 MB, please <a href="/contact">contact the team</a> for access and login.
           </p>
           <a class="btn btn--primary" href="https://anjana.cloud.eosc-siesta.eu" target="_blank" rel="noopener">
             Open dashboard
           </a>
-          <p style="margin-top:0.75rem;">To obtain access, please <a href="#contact">contact the team</a>.</p>
+          <a href="https://anjana.cloud.eosc-siesta.eu" target="_blank" rel="noopener" style="display:block; margin-top:1rem; border:1px solid var(--color-border); border-radius: var(--radius-md); padding:1rem; background: var(--color-bg-muted); text-decoration:none; color:inherit;">
+            <p style="margin:0 0 0.75rem; font-weight:600;">Dashboard preview</p>
+            <div style="overflow:hidden; border-radius: var(--radius-sm); border:1px solid var(--color-border); background: #fff;">
+              <img
+                src="/assets/dashboard-previews/anjana.png"
+                alt="anjana dashboard preview"
+                style="display:block; width:100%; height:auto; object-fit:cover; object-position:top center;"
+              />
+            </div>
+          </a>
         </div>
 
         <div class="tool-iframe-card">
           <h2>Tutorial</h2>
           <p>Watch a demonstration of using anjana via the web application.</p>
-          <iframe src="https://www.youtube.com/embed/WmZkvS3w5FQ" title="anjana demo video" loading="lazy" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/WmZkvS3w5FQ" title="anjana demo video" loading="lazy" allowfullscreen style="min-height: 420px;"></iframe>
         </div>
       </div>
     </div>

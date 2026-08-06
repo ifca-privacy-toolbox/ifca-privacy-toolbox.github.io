@@ -79,7 +79,7 @@ df = dp_exponential(data, column_cat, epsilon2, new_column=True)
 
           <div class="tool-example">
             <h2>Example 2: Metric privacy on location data</h2>
-            <p>Apply metric privacy to the <a href="https://www.kaggle.com/datasets/warcoder/earthquake-dataset" target="_blank" rel="noopener">earthquake dataset</a> and plot the interactive map:</p>
+            <p>Apply metric privacy to the <a href="https://github.com/IFCA-Advanced-Computing/trasgoDP/tree/main/examples" target="_blank" rel="noopener">trip_data.csv</a> dataset from the examples folder and plot the interactive map:</p>
             <div style="position: relative;">
               <button
                 onclick="const code = this.nextElementSibling.querySelector('code'); navigator.clipboard.writeText(code.innerText).then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy', 2000); })"
@@ -91,37 +91,48 @@ df = dp_exponential(data, column_cat, epsilon2, new_column=True)
 from trasgodp.geoindis import metric_privacy, plot_metric_dp_map
 
 # Read the data
-data = pd.read_csv("./examples/earthquake_data.csv")
-column_lat = "latitude"
-column_lon = "longitude"
+data = pd.read_csv("./examples/trip_data.csv")
+column_lat = "pickup_latitude"
+column_lon = "pickup_longitude"
 
 # Apply metric privacy creating new columns for lat and lon:
-epsilon = 1.e-3
+epsilon = 1.e-2
 data_priv = metric_privacy(data, column_lat, column_lon, epsilon, new_cols=True)
 
 # Plot and save the map:
-plot_metric_dp_map(data_priv, column_lat, column_lon, save_file="example_map.html")
+plot_metric_dp_map(data_priv[:50], column_lat, column_lon, save_file="example_map_trip.html")
 `}></code></pre>
             </div>
+            <p style="margin-top:0.75rem;">These data are a sample of NYC taxi trip records containing pickup and drop-off coordinates, timestamps, and other trip metadata, such as distance, duration, and passenger information. Only the first 50 examples are plotted to make the map easier to visualize.</p>
           </div>
 
           <div class="tool-card" style="grid-column: 1 / -1;">
             <h2>Interactive map</h2>
-            <p>Resulting interactive map (embedded from raw.githack):</p>
-            <iframe src="https://raw.githack.com/IFCA-Advanced-Computing/trasgoDP/main/examples/example_map.html" title="trasgoDP example map" loading="lazy" style="width: 100%; height: 500px; border-radius: 8px;"></iframe>
-            <p style="margin-top:0.75rem;"><a href="https://raw.githack.com/IFCA-Advanced-Computing/trasgoDP/main/examples/example_map.html" target="_blank" rel="noopener">Open map in new tab</a></p>
+            <p>Resulting interactive map (embedded from the example page):</p>
+            <iframe src="https://raw.githack.com/IFCA-Advanced-Computing/trasgoDP/main/examples/example_map_trip.html" title="trasgoDP trip data example map" loading="lazy" style="width: 100%; height: 500px; border-radius: 8px;"></iframe>
+            <p style="margin-top:0.75rem;"><a href="https://raw.githack.com/IFCA-Advanced-Computing/trasgoDP/main/examples/example_map_trip.html" target="_blank" rel="noopener">Open map in new tab</a></p>
           </div>
 
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" style="display:flex; flex-direction:column; gap:1rem;">
         <h2>Access the interactive application</h2>
         <p>
-          The trasgoDP dashboard is available at <strong>trasgodp.cloud.eosc-siesta.eu</strong> and may require login to access.
-          Open it in a new tab to sign in and explore the workflow.
+          The trasgoDP dashboard is available at <a href="https://trasgodp.cloud.eosc-siesta.eu" target="_blank" rel="noopener"><strong>trasgodp.cloud.eosc-siesta.eu</strong></a>.
+          For testing purposes, the interface can be used when the input files are smaller than 10 MB.
+          For real-world use with data larger than 10 MB, please <a href="/contact">contact the team</a> for access and login.
         </p>
         <a class="btn btn--primary" href="https://trasgodp.cloud.eosc-siesta.eu" target="_blank" rel="noopener">Open dashboard</a>
-        <p style="margin-top:0.75rem;">To obtain access, please <a href="#contact">contact the team</a>.</p>
+        <a href="https://trasgodp.cloud.eosc-siesta.eu" target="_blank" rel="noopener" style="display:block; margin-top:1rem; border:1px solid var(--color-border); border-radius: var(--radius-md); padding:1rem; background: var(--color-bg-muted); text-decoration:none; color:inherit;">
+          <p style="margin:0 0 0.75rem; font-weight:600;">Dashboard preview</p>
+          <div style="overflow:hidden; border-radius: var(--radius-sm); border:1px solid var(--color-border); background: #fff;">
+            <img
+              src="/assets/dashboard-previews/trasgodp.png"
+              alt="trasgoDP dashboard preview"
+              style="display:block; width:100%; height:auto; object-fit:cover; object-position:top center;"
+            />
+          </div>
+        </a>
       </div>
     </div>
   </section>
